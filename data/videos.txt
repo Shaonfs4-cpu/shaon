@@ -46,6 +46,11 @@ link: https://www.youtube.com/embed/8saKlHOJK2c?rel=0
 caption: Talking Head Medical 
 badge: green
 type: vertical
+---
+link: https://www.youtube.com/embed/lz1XNztjKVc?rel=0
+caption: Cloth
+badge: cyan
+type: vertical
 
 # ============================================================
 # NOTUN VIDEO ADD KORTE CHAILE NICHE EI FORMAT COPY-PASTE KORE

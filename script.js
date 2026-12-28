@@ -358,18 +358,18 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>`;
     }
 
-    function renderDesignCard(d, i) {
+    function renderDesignCard(d, i, { isMarquee = false } = {}) {
       const title = escapeHtml(d.title || 'Untitled');
       const link  = escapeHtml(d.link || '#');
       const image = escapeHtml(d.image || '');
-      const delayClass = 'd' + ((i % 5) + 1);
+      const delayClass = isMarquee ? '' : ('reveal d' + ((i % 5) + 1));
 
       const imageHtml = image
         ? `<img src="${image}" alt="${title}" loading="lazy" onerror="this.closest('.design-card-image-wrap').classList.add('no-image')" />`
         : '';
 
       return `
-        <a href="${link}" target="_blank" class="design-card reveal ${delayClass}">
+        <a href="${link}" target="_blank" rel="noopener" class="design-card ${delayClass}">
           <div class="design-card-image-wrap">
             ${imageHtml}
             <div class="design-card-badge"><i class="fab fa-behance"></i></div>
@@ -420,8 +420,11 @@ document.addEventListener('DOMContentLoaded', () => {
         designGrid.innerHTML = '<p class="loading-text">Ekhono kono design add kora hoyni. data/designs.txt e design add korun.</p>';
         return;
       }
-      designGrid.innerHTML = designs.map(renderDesignCard).join('');
-      observeReveal(designGrid.querySelectorAll('.reveal, .reveal-left, .reveal-right'));
+      // Duplicate cards once so CSS translateX(0 -> -50%) loops seamlessly right-to-left
+      const setHtml = designs.map((d, i) => renderDesignCard(d, i, { isMarquee: true })).join('');
+      const duration = Math.max(22, designs.length * 4.5);
+      designGrid.style.setProperty('--marquee-duration', `${duration}s`);
+      designGrid.innerHTML = setHtml + setHtml;
     }
 
     const videosPromise = fetchFirstAvailable(VIDEOS_PATHS)

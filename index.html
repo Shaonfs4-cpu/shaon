@@ -34,6 +34,7 @@
   <div class="nav-contact">
     <a href="mailto:shaon.fs4@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
     <a href="https://wa.link/497so2" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://www.behance.net/shorifulshaon" target="_blank" rel="noopener" title="Behance"><i class="fab fa-behance"></i></a>
     <a href="https://www.linkedin.com/in/shariful-islam-shaon2000" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
     <a href="https://www.facebook.com/share/1D98B3kd8D/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
     <button type="button" class="nav-apps-btn" id="apps-open-btn" aria-label="Open Apps & Plugins" title="Apps, Tools & Plugins">
@@ -261,19 +262,21 @@
     <h2 class="section-title">Design Projects</h2>
     <div class="section-line"></div>
   </div>
-  <p class="reveal" style="text-align:center;color:var(--text-dim);margin-bottom:40px">
-    Click to view full projects on Behance
+  <p class="reveal" style="text-align:center;color:var(--text-dim);margin-bottom:34px">
+    Click any design to view full projects on
+    <a href="https://www.behance.net/shorifulshaon" target="_blank" rel="noopener" style="color:var(--neon-green);text-decoration:none;border-bottom:1px dashed var(--neon-green);">Behance ↗</a>
+    &nbsp;•&nbsp; Hover to pause
   </p>
 
   <!--
-    EI GRID-TA EKHON DYNAMIC.
+    EI SECTION-TA DYNAMIC + AUTO-SCROLLING MARQUEE (RIGHT → LEFT).
     Design card gulo script.js "data/designs.txt" file theke automatic load kore,
     ar image gulo "images/" folder theke ashe.
-    Notun design add korte EI HTML file touch korar dorkar nei —
-    shudhu data/designs.txt file edit korun ar "images" folder-e chobi rakhun.
   -->
-  <div class="design-grid" id="design-grid">
-    <p class="loading-text">Loading designs...</p>
+  <div class="design-marquee" aria-label="Auto-scrolling design projects">
+    <div class="design-track" id="design-grid">
+      <p class="loading-text">Loading designs...</p>
+    </div>
   </div>
 </section>
 
@@ -294,6 +297,9 @@
     </a>
     <a href="https://wa.link/497so2" target="_blank" class="social-btn wa" title="WhatsApp">
       <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://www.behance.net/shorifulshaon" target="_blank" rel="noopener" class="social-btn be" title="Behance">
+      <i class="fab fa-behance"></i>
     </a>
     <a href="https://www.linkedin.com/in/shariful-islam-shaon2000" target="_blank" class="social-btn li" title="LinkedIn">
       <i class="fab fa-linkedin-in"></i>

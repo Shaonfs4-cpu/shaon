@@ -547,16 +547,31 @@ footer {
   .about-tags { justify-content: center; }
 }
 @media (max-width: 768px) {
-  .navbar { padding: 16px 20px; gap: 12px; }
+  .navbar { padding: 12px 14px; gap: 10px; }
   .nav-links {
     display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
     background: rgba(5,10,12,0.98); padding: 20px 24px; border: 0; border-bottom: 1px solid var(--dark-border);
     border-radius: 0; gap: 6px;
   }
   .nav-links.open { display: flex; }
-  .nav-burger { display: flex; }
-  .nav-contact { gap: 12px; margin-left: auto; }
-  .nav-contact a { font-size: 0.92rem; }
+  .nav-burger {
+    display: flex;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--glass-line);
+    border-radius: 8px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    box-sizing: border-box;
+  }
+  .nav-burger span { width: 18px; height: 2px; transform-origin: center; }
+  .nav-contact { gap: 10px; margin-left: auto; align-items: center; }
+  .nav-contact a { font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; }
   section { padding: 80px 16px; }
   #hero { padding: 110px 16px 150px; }
   .hero-name { font-size: clamp(1.4rem, 7.5vw, 2.6rem); }
@@ -566,7 +581,9 @@ footer {
   .hero-chip s { width: 26px; height: 26px; }
   footer { padding: 24px; flex-direction: column; text-align: center; }
 }
-@media (max-width: 400px) {
+@media (max-width: 480px) {
+  .navbar { padding: 12px 12px; gap: 8px; }
+  .nav-contact { gap: 8px; }
   .nav-contact a:nth-child(3), .nav-contact a:nth-child(4) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal, .reveal-left, .reveal-right, .hero-tag, .hero-name, .hero-desc, .hero-btns { opacity: 1; transform: none; } }
@@ -574,20 +591,25 @@ footer {
 /* ══════════════ 3-DOT APPS, TOOLS & PLUGINS DRAWER ══════════════ */
 .nav-apps-btn {
   position: relative;
-  width: 34px;
-  height: 34px;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  line-height: 1;
   border-radius: 8px;
   border: 1px solid var(--glass-line);
   background: var(--glass);
   color: var(--neon-green);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   font-size: 1rem;
   cursor: pointer;
   backdrop-filter: blur(10px);
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
+.nav-apps-btn i { line-height: 1; display: block; }
 .nav-apps-btn:hover {
   border-color: var(--neon-cyan);
   color: var(--neon-cyan);
@@ -597,14 +619,15 @@ footer {
 }
 .apps-ping {
   position: absolute;
-  top: -3px;
-  right: -3px;
+  top: -2px;
+  right: -2px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--neon-pink);
   box-shadow: 0 0 10px var(--neon-pink);
   animation: pulse 2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .apps-overlay {
@@ -627,15 +650,17 @@ footer {
 .apps-drawer {
   width: min(460px, 100vw);
   height: 100%;
+  height: 100dvh;
   background: linear-gradient(165deg, rgba(8, 22, 20, 0.96), rgba(5, 10, 14, 0.98));
   border-left: 1px solid var(--glass-line);
   box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65), inset 1px 0 0 rgba(0, 255, 136, 0.16);
   display: flex;
   flex-direction: column;
-  padding: 24px 20px 28px;
+  padding: max(22px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(26px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
   transform: translateX(100%);
   transition: transform 0.34s cubic-bezier(.22, .68, 0, 1.05);
   overflow: hidden;
+  box-sizing: border-box;
 }
 .apps-overlay.open .apps-drawer {
   transform: translateX(0);
@@ -643,12 +668,14 @@ footer {
 
 .apps-drawer-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 16px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--dark-border);
+  flex-shrink: 0;
 }
+.apps-drawer-head > div { flex: 1; min-width: 0; }
 .apps-kicker {
   font-family: 'Share Tech Mono', monospace;
   font-size: 0.72rem;
@@ -659,23 +686,31 @@ footer {
 }
 .apps-drawer-head h2 {
   font-family: 'Orbitron', sans-serif;
-  font-size: 1.18rem;
+  font-size: clamp(0.98rem, 4.2vw, 1.18rem);
   font-weight: 700;
   color: #fff;
   letter-spacing: 0.04em;
+  line-height: 1.25;
 }
 .apps-close-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  line-height: 1;
+  border-radius: 8px;
   border: 1px solid var(--glass-line);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-main);
   font-size: 1rem;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  flex-shrink: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
+.apps-close-btn i { line-height: 1; display: block; }
 .apps-close-btn:hover {
   border-color: var(--neon-pink);
   color: var(--neon-pink);

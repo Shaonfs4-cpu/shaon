@@ -196,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () => {
       links.classList.toggle('open');
       const spans = burger.querySelectorAll('span');
       const isOpen = links.classList.contains('open');
-      spans[0].style.transform = isOpen ? 'rotate(45deg) translate(5px,5px)' : '';
+      spans[0].style.transform = isOpen ? 'translateY(7px) rotate(45deg)' : '';
       spans[1].style.opacity   = isOpen ? '0' : '1';
-      spans[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px,-5px)' : '';
+      spans[2].style.transform = isOpen ? 'translateY(-7px) rotate(-45deg)' : '';
     });
 
     links.querySelectorAll('a').forEach(a => {

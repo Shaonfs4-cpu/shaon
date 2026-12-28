@@ -1,0 +1,64 @@
+# ============================================================
+# EKHANE APPS, WEB TOOLS & PLUGINS ADD KORUN
+# SHUDHU EI FILE EDIT KORLEI PORTFOLIO-R 3-DOT MENU UPDATE HOBE!
+# ============================================================
+# Protita item-er field:
+#   title:       App/Plugin-er nam
+#   category:    web | plugin | app
+#   badge:       Chhoto label (jemon: Web App, AE/PS Plugin, Mobile/Web)
+#   color:       cyan | green | pink | purple
+#   icon:        FontAwesome class (jemon: fas fa-eraser, fas fa-compress-arrows-alt)
+#   description: 1-2 line description
+#   link:        Live website / demo link (optional)
+#   github:      GitHub repository link (optional)
+#   steps:       Chhoto "how to use" steps '|' diye alada korun (optional)
+#
+# Duita item-er majhe alada line-e "---" likhun.
+# ============================================================
+
+title: Watermark Remover Studio
+category: web
+badge: Photo & Video
+color: cyan
+icon: fas fa-eraser
+description: Remove watermarks from both photos and videos right in the browser (keeps audio) or run FFmpeg / OpenCV / AI LaMa via GitHub Actions.
+link: https://hasanbhaiedit019-creator.github.io/water-mark-remove-/?v=2
+github: https://github.com/hasanbhaiedit019-creator/water-mark-remove-
+steps: Drop photo or video | Paint watermark with Brush or Box | Click Remove Watermark & Download
+---
+title: Shrinkwrap
+category: web
+badge: Video Compressor
+color: green
+icon: fas fa-compress-arrows-alt
+description: Fit any video cleanly under a target file size limit directly from your browser — great for WhatsApp, Discord & email uploads.
+link: https://hasanbhaiedit019-creator.github.io/shrinkwrap/
+github: https://github.com/hasanbhaiedit019-creator/shrinkwrap
+steps: Upload your video | Choose target size limit | Export compact video
+---
+title: Shaon AutoDesign Studio
+category: plugin
+badge: PS / AI Plugin
+color: pink
+icon: fas fa-wand-magic-sparkles
+description: Unified Adobe CEP plugin for Photoshop & Illustrator with 26+ size presets, Bangla Unicode World-Ready layout, Prompt-to-Design & CSV batch generator.
+steps: Run install.bat on Windows | Restart Photoshop / Illustrator | Open Window > Extensions > Shaon AutoDesign
+---
+title: Prakritiz Memo
+category: web
+badge: Web App
+color: purple
+icon: fas fa-receipt
+description: Fast, clean web-based memo and order slip generator built for Prakritiz.
+link: https://hasanbhaiedit019-creator.github.io/prakritiz_memo/
+github: https://github.com/hasanbhaiedit019-creator/prakritiz_memo
+steps: Open web app | Fill customer & order items | Save or print memo
+---
+title: Hishab Khata
+category: app
+badge: App Project
+color: cyan
+icon: fas fa-book
+description: Digital accounting & ledger app project for tracking daily income, expenses and balances.
+github: https://github.com/hasanbhaiedit019-creator/hishab-khata
+steps: Open GitHub repository | Review project source & builds | Install or run locally

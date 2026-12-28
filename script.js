@@ -445,6 +445,132 @@ document.addEventListener('DOMContentLoaded', () => {
       renderPortfolio(videos);
       renderDesigns(designs);
     });
+
+    // ── 10. 3-DOT APPS, TOOLS & PLUGINS DRAWER ─────────
+    (function initAppsDrawer() {
+      const openBtn  = document.getElementById('apps-open-btn');
+      const closeBtn = document.getElementById('apps-close-btn');
+      const overlay  = document.getElementById('apps-overlay');
+      const listEl   = document.getElementById('apps-list');
+      const filters  = document.getElementById('apps-filters');
+      if (!openBtn || !overlay || !listEl) return;
+
+      let allApps = [];
+      let activeFilter = 'all';
+
+      const COLOR_MAP = {
+        cyan:   'var(--neon-cyan)',
+        green:  'var(--neon-green)',
+        pink:   'var(--neon-pink)',
+        purple: 'var(--neon-purple)',
+      };
+
+      function openDrawer() {
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        animateCards();
+      }
+
+      function closeDrawer() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function animateCards() {
+        const cards = listEl.querySelectorAll('.app-step-card');
+        cards.forEach((card, idx) => {
+          card.classList.remove('show');
+          setTimeout(() => card.classList.add('show'), 55 * (idx + 1));
+        });
+      }
+
+      function renderApps() {
+        const filtered = activeFilter === 'all'
+          ? allApps
+          : allApps.filter(a => (a.category || 'app').toLowerCase() === activeFilter);
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<p class="loading-text">Ei category-te kono app/plugin add kora hoyni.</p>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((item, idx) => {
+          const num   = String(idx + 1).padStart(2, '0');
+          const color = COLOR_MAP[(item.color || 'cyan').toLowerCase()] || 'var(--neon-cyan)';
+          const icon  = escapeHtml(item.icon || 'fas fa-cube');
+          const badge = escapeHtml(item.badge || (item.category || 'Tool'));
+          const title = escapeHtml(item.title || 'Untitled');
+          const desc  = escapeHtml(item.description || '');
+          const steps = (item.steps || '')
+            .split('|')
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          const stepsHtml = steps.length
+            ? `<ol class="app-steps">${steps.map((s, si) => `<li><b>${si + 1}.</b><span>${escapeHtml(s)}</span></li>`).join('')}</ol>`
+            : '';
+
+          const actions = [];
+          if (item.link) {
+            actions.push(`<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener" class="app-btn primary"><i class="fas fa-arrow-up-right-from-square"></i> Open App</a>`);
+          }
+          if (item.github) {
+            actions.push(`<a href="${escapeHtml(item.github)}" target="_blank" rel="noopener" class="app-btn"><i class="fab fa-github"></i> GitHub</a>`);
+          }
+
+          return `
+            <article class="app-step-card" style="--app-color:${color}">
+              <div class="app-card-top">
+                <div class="app-icon-box"><i class="${icon}"></i></div>
+                <div class="app-head-meta">
+                  <div class="app-num-row">
+                    <span class="app-step-num">STEP ${num}</span>
+                    <span class="app-badge">${badge}</span>
+                  </div>
+                  <h3 class="app-title">${title}</h3>
+                </div>
+              </div>
+              ${desc ? `<p class="app-desc">${desc}</p>` : ''}
+              ${stepsHtml}
+              ${actions.length ? `<div class="app-actions">${actions.join('')}</div>` : ''}
+            </article>`;
+        }).join('');
+
+        if (overlay.classList.contains('open')) animateCards();
+      }
+
+      openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      overlay.addEventListener('click', e => {
+        if (e.target === overlay) closeDrawer();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) closeDrawer();
+      });
+
+      if (filters) {
+        filters.querySelectorAll('.apps-filter').forEach(btn => {
+          btn.addEventListener('click', () => {
+            filters.querySelectorAll('.apps-filter').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeFilter = btn.dataset.filter || 'all';
+            renderApps();
+          });
+        });
+      }
+
+      fetchFirstAvailable(['data/apps.txt', 'data/Apps.txt', 'apps.txt'])
+        .then(text => {
+          allApps = parseBlocks(text).filter(a => a.title);
+          renderApps();
+        })
+        .catch(err => {
+          console.error('apps.txt load failed:', err);
+          listEl.innerHTML = '<p class="loading-text">Apps list load kora jayni. data/apps.txt file check korun.</p>';
+        });
+    })();
   })();
 
 });

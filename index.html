@@ -36,12 +36,42 @@
     <a href="https://wa.link/497so2" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
     <a href="https://www.linkedin.com/in/shariful-islam-shaon2000" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
     <a href="https://www.facebook.com/share/1D98B3kd8D/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <button type="button" class="nav-apps-btn" id="apps-open-btn" aria-label="Open Apps & Plugins" title="Apps, Tools & Plugins">
+      <i class="fas fa-ellipsis-vertical"></i>
+      <span class="apps-ping" aria-hidden="true"></span>
+    </button>
   </div>
 
   <div class="nav-burger" aria-label="Toggle menu">
     <span></span><span></span><span></span>
   </div>
 </nav>
+
+<!-- 3-DOT APPS, TOOLS & PLUGINS SLIDE-OVER DRAWER -->
+<div class="apps-overlay" id="apps-overlay" aria-hidden="true">
+  <aside class="apps-drawer" role="dialog" aria-modal="true" aria-labelledby="apps-drawer-title">
+    <div class="apps-drawer-head">
+      <div>
+        <p class="apps-kicker">// built by shaon</p>
+        <h2 id="apps-drawer-title">Apps, Tools &amp; Plugins</h2>
+      </div>
+      <button type="button" class="apps-close-btn" id="apps-close-btn" aria-label="Close Apps Menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="apps-filters" id="apps-filters">
+      <button type="button" class="apps-filter active" data-filter="all">All</button>
+      <button type="button" class="apps-filter" data-filter="web">Web Apps</button>
+      <button type="button" class="apps-filter" data-filter="plugin">Plugins</button>
+      <button type="button" class="apps-filter" data-filter="app">Apps</button>
+    </div>
+
+    <div class="apps-list" id="apps-list">
+      <p class="loading-text">Loading apps &amp; plugins...</p>
+    </div>
+  </aside>
+</div>
 
 <header id="hero">
   <div class="hero-glitch-line"></div>

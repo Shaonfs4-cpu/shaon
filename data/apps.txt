@@ -36,14 +36,6 @@ link: https://hasanbhaiedit019-creator.github.io/shrinkwrap/
 github: https://github.com/hasanbhaiedit019-creator/shrinkwrap
 steps: Upload your video | Choose target size limit | Export compact video
 ---
-title: Shaon AutoDesign Studio
-category: plugin
-badge: PS / AI Plugin
-color: pink
-icon: fas fa-wand-magic-sparkles
-description: Unified Adobe CEP plugin for Photoshop & Illustrator with 26+ size presets, Bangla Unicode World-Ready layout, Prompt-to-Design & CSV batch generator.
-steps: Run install.bat on Windows | Restart Photoshop / Illustrator | Open Window > Extensions > Shaon AutoDesign
----
 title: Prakritiz Memo
 category: web
 badge: Web App

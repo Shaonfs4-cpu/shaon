@@ -36,6 +36,16 @@ link: https://hasanbhaiedit019-creator.github.io/shrinkwrap/
 github: https://github.com/hasanbhaiedit019-creator/shrinkwrap
 steps: Upload your video | Choose target size limit | Export compact video
 ---
+title: ConvertX
+category: web
+badge: File Converter
+color: pink
+icon: fas fa-right-left
+description: Faster-than-cloud Video, Audio, GIF & Image converter (WEBM to MP4, MP4 to MP3/GIF, PNG to WEBP) running 100% locally with zero upload wait or daily limits.
+link: https://hasanbhaiedit019-creator.github.io/convertx/
+github: https://github.com/hasanbhaiedit019-creator/convertx
+steps: Drop video, audio or image | Pick output format & optional settings | Convert locally & download
+---
 title: Hishab Khata
 category: app
 badge: App Project

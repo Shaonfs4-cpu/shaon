@@ -869,3 +869,57 @@ footer {
 @media (max-width: 480px) {
   .apps-drawer { padding: 20px 14px 24px; }
 }
+
+/* animated "more coming..." card at bottom of apps drawer */
+.apps-more-card {
+  border: 1px dashed rgba(0, 255, 136, 0.32);
+  border-radius: 8px;
+  padding: 16px 18px;
+  text-align: center;
+  background: rgba(0, 255, 136, 0.03);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--neon-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.25s ease;
+}
+.apps-overlay.open .apps-more-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.apps-more-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.apps-more-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  box-shadow: 0 0 8px var(--neon-green);
+  display: inline-block;
+  animation: moreDotBounce 1.3s ease-in-out infinite;
+}
+.apps-more-dots i:nth-child(2) {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+  animation-delay: 0.18s;
+}
+.apps-more-dots i:nth-child(3) {
+  background: var(--neon-pink);
+  box-shadow: 0 0 8px var(--neon-pink);
+  animation-delay: 0.36s;
+}
+@keyframes moreDotBounce {
+  0%, 80%, 100% { transform: translateY(0) scale(0.75); opacity: 0.35; }
+  40% { transform: translateY(-5px) scale(1.15); opacity: 1; }
+}

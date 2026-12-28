@@ -479,7 +479,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       function animateCards() {
-        const cards = listEl.querySelectorAll('.app-step-card');
+        const cards = listEl.querySelectorAll('.app-step-card, .apps-more-card');
         cards.forEach((card, idx) => {
           card.classList.remove('show');
           setTimeout(() => card.classList.add('show'), 55 * (idx + 1));
@@ -491,8 +491,15 @@ document.addEventListener('DOMContentLoaded', () => {
           ? allApps
           : allApps.filter(a => (a.category || 'app').toLowerCase() === activeFilter);
 
+        const moreHtml = `
+          <div class="apps-more-card" aria-live="polite">
+            <span>More Coming</span>
+            <span class="apps-more-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>`;
+
         if (!filtered.length) {
-          listEl.innerHTML = '<p class="loading-text">Ei category-te kono app/plugin add kora hoyni.</p>';
+          listEl.innerHTML = `<p class="loading-text">Ei category-te kono app/plugin add kora hoyni.</p>${moreHtml}`;
+          if (overlay.classList.contains('open')) animateCards();
           return;
         }
 
@@ -536,7 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
               ${stepsHtml}
               ${actions.length ? `<div class="app-actions">${actions.join('')}</div>` : ''}
             </article>`;
-        }).join('');
+        }).join('') + moreHtml;
 
         if (overlay.classList.contains('open')) animateCards();
       }
@@ -561,7 +568,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      fetchFirstAvailable(['data/apps.txt', 'data/Apps.txt', 'apps.txt'])
+      const cb = Date.now();
+      fetchFirstAvailable([`data/apps.txt?v=${cb}`, `data/Apps.txt?v=${cb}`, `apps.txt?v=${cb}`])
         .then(text => {
           allApps = parseBlocks(text).filter(a => a.title);
           renderApps();

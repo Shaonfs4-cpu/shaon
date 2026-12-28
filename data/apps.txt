@@ -36,16 +36,6 @@ link: https://hasanbhaiedit019-creator.github.io/shrinkwrap/
 github: https://github.com/hasanbhaiedit019-creator/shrinkwrap
 steps: Upload your video | Choose target size limit | Export compact video
 ---
-title: Prakritiz Memo
-category: web
-badge: Web App
-color: purple
-icon: fas fa-receipt
-description: Fast, clean web-based memo and order slip generator built for Prakritiz.
-link: https://hasanbhaiedit019-creator.github.io/prakritiz_memo/
-github: https://github.com/hasanbhaiedit019-creator/prakritiz_memo
-steps: Open web app | Fill customer & order items | Save or print memo
----
 title: Hishab Khata
 category: app
 badge: App Project

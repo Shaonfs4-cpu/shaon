@@ -22,7 +22,7 @@ badge: Photo & Video
 color: cyan
 icon: fas fa-eraser
 description: Remove watermarks from both photos and videos right in the browser (keeps audio) or run FFmpeg / OpenCV / AI LaMa via GitHub Actions.
-link: https://hasanbhaiedit019-creator.github.io/water-mark-remove-/?v=2
+link: https://hasanbhaiedit019-creator.github.io/water-mark-remove-/?v=3
 github: https://github.com/hasanbhaiedit019-creator/water-mark-remove-
 steps: Drop photo or video | Paint watermark with Brush or Box | Click Remove Watermark & Download
 ---
@@ -45,6 +45,26 @@ description: Faster-than-cloud Video, Audio, GIF & Image converter (WEBM to MP4,
 link: https://hasanbhaiedit019-creator.github.io/convertx/
 github: https://github.com/hasanbhaiedit019-creator/convertx
 steps: Drop video, audio or image | Pick output format & optional settings | Convert locally & download
+---
+title: AutoCaption Studio
+category: web
+badge: Video / Audio to SRT
+color: purple
+icon: fas fa-closed-captioning
+description: Generate clean, time-synced SRT captions and subtitles directly from video or audio files for Reels, Shorts & YouTube.
+link: https://shaonfs4-cpu.github.io/langing-page/
+github: https://github.com/Shaonfs4-cpu/langing-page
+steps: Upload video or audio file | Auto-generate synced captions | Export & download .SRT file
+---
+title: Note Share
+category: web
+badge: Note Sharing
+color: green
+icon: fas fa-note-sticky
+description: Write notes, choose an expiry window (1 day to 1 year), and share instantly with a clean link.
+link: https://hasanbhaiedit019-creator.github.io/note-share/
+github: https://github.com/hasanbhaiedit019-creator/note-share
+steps: Write your note | Choose expiry duration (1 day - 1 year) | Generate & share link
 ---
 title: Hishab Khata
 category: app
